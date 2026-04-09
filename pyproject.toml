@@ -1,0 +1,20 @@
+[project]
+name = "rag-from-scratch"
+version = "0.1.0"
+description = "RAG from scratch — 6 RAG techniques built with Cerebras + HuggingFace"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "bs4>=0.0.2",
+    "chromadb>=1.5.7",
+    "langchain>=1.2.15",
+    "langchain-cerebras>=0.8.2",
+    "langchain-chroma>=1.1.0",
+    "langchain-classic>=1.0.3",
+    "langchain-community>=0.4.1",
+    "langchain-huggingface>=1.2.1",
+    "langgraph>=1.1.6",
+    "python-dotenv>=1.2.2",
+    "sentence-transformers>=5.3.0",
+    "tiktoken>=0.12.0",
+]

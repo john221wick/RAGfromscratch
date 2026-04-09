@@ -1,0 +1,68 @@
+"""
+HyDE (Hypothetical Document Embeddings) — generate a hypothetical answer,
+use it as the retrieval query, then generate the real answer from retrieved docs.
+
+The idea: a hypothetical answer is semantically closer to relevant documents than the question itself.
+"""
+
+import os
+from dotenv import load_dotenv
+
+os.environ["LANGCHAIN_TRACING_V2"] = "false"
+load_dotenv()
+
+import bs4
+from langchain_community.document_loaders import WebBaseLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_chroma import Chroma
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_cerebras import ChatCerebras
+
+MODEL = "qwen-3-235b-a22b-instruct-2507"
+
+if __name__ == "__main__":
+    embed = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2")
+
+    loader = WebBaseLoader(
+        web_paths=("https://lilianweng.github.io/posts/2023-06-23-agent/",),
+        bs_kwargs=dict(
+            parse_only=bs4.SoupStrainer(
+                class_=("post-content", "post-title", "post-header")
+            )
+        ),
+    )
+    docs = loader.load()
+    splits = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
+        chunk_size=300, chunk_overlap=50
+    ).split_documents(docs)
+    retriever = Chroma.from_documents(
+        documents=splits, embedding=embed, collection_name="hyde"
+    ).as_retriever()
+    llm = ChatCerebras(model=MODEL, temperature=0)
+
+    prompt_hyde = ChatPromptTemplate.from_template(
+        """Please write a scientific paper passage to answer the question
+Question: {question}
+Passage:"""
+    )
+
+    generate_docs_for_retrieval = (
+        prompt_hyde | ChatCerebras(model=MODEL, temperature=0) | StrOutputParser()
+    )
+    retrieval_chain = generate_docs_for_retrieval | retriever
+
+    prompt = ChatPromptTemplate.from_template(
+        """Answer the following question based on this context:
+
+{context}
+
+Question: {question}"""
+    )
+
+    final_rag_chain = prompt | llm | StrOutputParser()
+
+    question = "What is task decomposition for LLM agents?"
+    retrieved_docs = retrieval_chain.invoke({"question": question})
+    print(final_rag_chain.invoke({"context": retrieved_docs, "question": question}))
