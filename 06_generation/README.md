@@ -6,7 +6,7 @@ Advanced strategies for the generation step.
 
 ### [Self-RAG](self_rag.py)
 
-The model self-reflects: decides when to retrieve, grades relevance, checks for hallucination, evaluates utility. If problems detected, re-retrieve or re-generate.
+The model self-reflects: grades document relevance, checks for hallucination, evaluates answer utility. If problems detected, rewrites query or re-generates.
 
 Paper: https://arxiv.org/abs/2310.11511
 

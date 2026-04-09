@@ -23,13 +23,14 @@ routing:
 
 indexing:
 	uv run python 04_indexing/multi_representation.py
+	uv run python 04_indexing/raptor.py
 
 retrieval:
 	uv run python 05_retrieval/reranking.py
 	uv run python 05_retrieval/crag.py
 
 generation:
-	@echo "06_generation — reference only, no runnable scripts"
+	uv run python 06_generation/self_rag.py
 
 clean:
 	rm -rf .env chroma.sqlite3

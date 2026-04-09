@@ -20,9 +20,9 @@ make setup
 1. **Naive RAG** (`01_naive_rag/`) — basic indexing, retrieval, generation
 2. **Query Transformation** (`02_query_transformation/`) — Multi Query, RAG-Fusion, Decomposition, Step Back, HyDE
 3. **Routing** (`03_routing/`) — Logical, Semantic, Query structuring
-4. **Indexing** (`04_indexing/`) — Multi-representation, RAPTOR (ref), ColBERT (ref)
+4. **Indexing** (`04_indexing/`) — Multi-representation, RAPTOR, ColBERT
 5. **Retrieval** (`05_retrieval/`) — Re-ranking (RRF), CRAG
-6. **Generation** (`06_generation/`) — Self-RAG (ref), Long context impact (ref)
+6. **Generation** (`06_generation/`) — Self-RAG, Long context impact
 
 Each folder is **self-contained** with its own `README.md`, images, and one `.py` file per technique.
 

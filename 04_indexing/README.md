@@ -22,7 +22,7 @@ Paper: https://arxiv.org/pdf/2401.18059.pdf
 
 ### [ColBERT](colbert.py)
 
-Per-token contextual embeddings. Score = sum of max similarity of each query token to any document token. Available via RAGatouille.
+Per-token contextual embeddings via RAGatouille. Requires Python <=3.12.
 
 ## Run
 
